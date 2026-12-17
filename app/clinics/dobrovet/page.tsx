@@ -11,13 +11,6 @@ const appointments = [
   { dateTime: "2027-01-19T15:00:00+03:00", time: "15:00", doctor: "Анна Иванова" },
 ];
 
-const dateFormat = new Intl.DateTimeFormat("ru-RU", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Europe/Moscow",
-});
-
 export default function ClinicPage() {
   return (
     <main className="mx-auto max-w-3xl px-5 py-12">
@@ -39,7 +32,7 @@ export default function ClinicPage() {
               className="flex flex-wrap justify-between gap-2 rounded-card border border-line bg-surface p-4 text-body"
             >
               <time dateTime={dateTime} className="font-semibold">
-                {dateFormat.format(new Date(dateTime))}, {time}
+                {time}
               </time>
               <span>{doctor}</span>
             </li>
